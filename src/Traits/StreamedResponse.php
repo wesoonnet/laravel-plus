@@ -47,14 +47,15 @@ trait StreamedResponse
      * @param mixed            $requestId
      * @param string|int|array $content
      * @param string           $format
+     * @param array            $custom
      *
      * @return void
      */
-    public static function writeStream(string $event, mixed $requestId, string|int|array $content = " ", string $format = 'event-stream'): void
+    public static function writeStream(string $event, mixed $requestId = "", string|int|array $content = " ", string $format = 'event-stream', array $custom = []): void
     {
         if ('chunked' == $format)
         {
-            $msg = json_encode([
+            $msg = json_encode($custom ?: [
                 'id'      => $requestId,
                 'event'   => $event,
                 'content' => $content,
@@ -82,7 +83,7 @@ trait StreamedResponse
         else
         {
             echo "event: $event\n";
-            echo "data: " . json_encode([
+            echo "data: " . json_encode($custom ?: [
                     'id'      => $requestId,
                     'content' => $content,
                 ]) . "\n\n";
